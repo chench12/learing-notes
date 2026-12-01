@@ -1,0 +1,5 @@
+TRANSFORM Library
+Copyright 2017, UT-Battelle, LLC
+
+Source: https://github.com/ORNL-Modelica/TRANSFORM-Library
+Licensed under the Apache License, Version 2.0 (see LICENSE.txt).

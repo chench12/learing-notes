@@ -1,0 +1,31 @@
+// 机柜内部连接重建参考。不是作者发布的原始 .mo 源文件。
+// 依据：论文第18页图11 + 当前原始FMU的端口压力/焓、流量别名和状态依赖。
+// 水路结构有交叉证据支持；原始 connect 的书写顺序、端口写法未恢复。
+// 箭头说明正常供回水方向；connect 本身没有箭头方向。
+// 以下是连接片段，不是可独立编译的完整模型。
+
+equation
+  connect(port_a, dp_inlet.port_a); // 入口
+  connect(dp_inlet.port_b, tee.port_2); // 入口接第一个供水三通
+  connect(tee.port_3, resistor1.port_b); // BG1供水支路
+  connect(resistor1.port_a, coolingChannels_1.port_a); // BG1入口阻力
+  connect(coolingChannels_1.port_b, valveLinear_1.port_a); // BG1出口阀
+  connect(valveLinear_1.port_b, tee2.port_1); // BG1回水
+  connect(tee.port_1, tee1.port_1); // 两个供水三通相连
+  connect(tee1.port_2, resistor2.port_a); // BG2供水支路
+  connect(resistor2.port_b, coolingChannels_2.port_a); // BG2入口阻力
+  connect(coolingChannels_2.port_b, valveLinear_2.port_a); // BG2出口阀
+  connect(valveLinear_2.port_b, tee2.port_3); // BG2与BG1在tee2汇合
+  connect(tee1.port_3, resistor3.port_a); // BG3供水支路
+  connect(resistor3.port_b, coolingChannels_3.port_a); // BG3入口阻力
+  connect(coolingChannels_3.port_b, valveLinear_3.port_a); // BG3出口阀
+  connect(valveLinear_3.port_b, resistor6.port_a); // BG3阀后额外阻力
+  connect(resistor6.port_b, tee3.port_3); // BG3回水
+  connect(tee2.port_2, tee3.port_1); // 两个回水三通相连
+  connect(tee3.port_2, dp_outlet.port_a); // 汇合后接出口阻力
+  connect(dp_outlet.port_b, port_b); // 出口
+
+  // 热输入连接：boundary 是热流边界，不是水路三通。
+  connect(boundary_1.port, coolingChannels_1.heatPort);
+  connect(boundary_2.port, coolingChannels_2.heatPort);
+  connect(boundary_3.port, coolingChannels_3.heatPort);

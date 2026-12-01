@@ -22,6 +22,12 @@
 
 [项目说明](./Evolve-Agent/README.md) · [源代码](./Evolve-Agent/Evolve/) · [运行示例](./Evolve-Agent/Examples/) · [使用指南](./Evolve-Agent/docs/agent_usage.md)
 
+### [Sustain-LC 数据中心液冷研究](./sustain-lc/README.md)
+
+基于 HPE Sustain-LC 的数据中心液冷仿真，包含控制策略评估、OpenEvolve 策略搜索和 FMU 模型核查。
+
+[项目说明](./sustain-lc/README.md) · [仿真源码](./sustain-lc/sustain-lc/) · [运行说明](./sustain-lc/运行说明.md)
+
 ---
 
 ## 阅读导航

@@ -1,0 +1,12 @@
+/.idea/
+/output/
+/tmp/
+/*.pdf
+.history/
+__pycache__/
+*.py[cod]
+*.log
+/sustain-lc/LC_Frontier_5Cabinet_4_17_25_log.txt
+.env
+.env.*
+!.env.example

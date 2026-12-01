@@ -1,0 +1,498 @@
+<!-- 原 modelDescription.xml 第 28739 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.V"
+      valueReference="100664575"
+      description="Volume"
+      variability="constant">
+      <Real
+        declaredType="Modelica.Units.SI.Volume"
+        min="0.0"
+        start="0.05"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28750 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.energyDynamics"
+      valueReference="100664576"
+      description="Formulation of energy balances"
+      variability="constant">
+      <Enumeration
+        declaredType="Modelica.Fluid.Types.Dynamics"
+        start="1"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28760 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.massDynamics"
+      valueReference="100664577"
+      description="Formulation of mass balances"
+      variability="constant">
+      <Enumeration
+        declaredType="Modelica.Fluid.Types.Dynamics"
+        start="1"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28770 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.substanceDynamics"
+      valueReference="100664578"
+      description="Formulation of substance balances"
+      variability="constant">
+      <Enumeration
+        declaredType="Modelica.Fluid.Types.Dynamics"
+        start="1"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28780 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.traceDynamics"
+      valueReference="100664579"
+      description="Formulation of trace substance balances"
+      variability="constant">
+      <Enumeration
+        declaredType="Modelica.Fluid.Types.Dynamics"
+        start="1"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28790 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.p_start"
+      valueReference="16777603"
+      description="Pressure"
+      causality="parameter"
+      variability="fixed">
+      <Real
+        declaredType="Modelica.Units.SI.AbsolutePressure"
+        start="101325"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28801 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.use_T_start"
+      valueReference="100664580"
+      description="Use T_start if true, otherwise h_start"
+      variability="constant">
+      <Boolean start="true"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28809 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.T_start"
+      valueReference="100664581"
+      description="Temperature"
+      variability="constant">
+      <Real
+        declaredType="Modelica.Units.SI.Temperature"
+        start="550"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28819 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.h_start"
+      valueReference="100664582"
+      description="Specific enthalpy"
+      variability="fixed">
+      <Real
+        declaredType="Modelica.Units.SI.SpecificEnthalpy"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28828 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.X_start[1]"
+      valueReference="16777604"
+      description="Mass fraction"
+      causality="parameter"
+      variability="fixed">
+      <Real
+        declaredType="Modelica.Units.SI.MassFraction"
+        start="1.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28839 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.p"
+      valueReference="33554478"
+      description="Absolute pressure of medium">
+      <Real
+        quantity="Pressure"
+        unit="Pa"
+        displayUnit="bar"
+        min="0.0"
+        max="100000000.0"
+        nominal="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28852 行 -->
+    <ScalarVariable
+      name="der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.p)"
+      valueReference="587202606"
+      description="der(Absolute pressure of medium)"
+      initial="approx">
+      <Real
+        unit="Pa/s"
+        start="0.0"
+        derivative="3009"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28863 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.h"
+      valueReference="637544403"
+      description="Specific enthalpy of medium">
+      <Real
+        quantity="SpecificEnergy"
+        unit="J/kg"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28872 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.d"
+      valueReference="637544500"
+      description="Density of medium">
+      <Real
+        quantity="Density"
+        unit="kg/m3"
+        displayUnit="g/cm3"
+        min="0.0"
+        max="100000.0"
+        nominal="1.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28885 行 -->
+    <ScalarVariable
+      name="der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.d)"
+      valueReference="637544501"
+      description="der(Density of medium)">
+      <Real
+        unit="Pa.m-2.s"
+        derivative="3012"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28894 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.T"
+      valueReference="33554479"
+      description="Temperature of medium"
+      initial="exact">
+      <Real
+        quantity="ThermodynamicTemperature"
+        unit="K"
+        displayUnit="degC"
+        min="1.0"
+        max="10000.0"
+        nominal="300.0"
+        start="550.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28909 行 -->
+    <ScalarVariable
+      name="der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.T)"
+      valueReference="587202607"
+      description="der(Temperature of medium)"
+      initial="approx">
+      <Real
+        unit="K/s"
+        start="0.0"
+        derivative="3014"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28920 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.X[1]"
+      valueReference="100664583"
+      description="Mass fractions (= (component mass)/total mass  m_i/m)"
+      variability="constant">
+      <Real
+        quantity="MassFraction"
+        unit="kg/kg"
+        min="0.0"
+        max="1.0"
+        nominal="0.1"
+        start="1.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28934 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.u"
+      valueReference="637544502"
+      description="Specific internal energy of medium">
+      <Real
+        quantity="SpecificEnergy"
+        unit="J/kg"
+        min="-100000000.0"
+        max="100000000.0"
+        nominal="1000000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28946 行 -->
+    <ScalarVariable
+      name="der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.u)"
+      valueReference="637544503"
+      description="der(Specific internal energy of medium)">
+      <Real
+        unit="m2/s3"
+        derivative="3017"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28955 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.R_s"
+      valueReference="100664584"
+      description="Gas constant (of mixture if applicable)"
+      variability="constant">
+      <Real
+        quantity="SpecificHeatCapacity"
+        unit="J/(kg.K)"
+        min="0.0"
+        max="10000000.0"
+        nominal="1000.0"
+        start="461.3984461709211"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28969 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.MM"
+      valueReference="100664585"
+      description="Molar mass (of mixture or single fluid)"
+      variability="constant">
+      <Real
+        declaredType="Modelica.Units.SI.MolarMass"
+        start="0.01802"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28979 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.state.p"
+      valueReference="33554478"
+      description="Absolute pressure of medium">
+      <Real
+        quantity="Pressure"
+        unit="Pa"
+        displayUnit="bar"
+        min="0.0"
+        max="100000000.0"
+        nominal="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 28992 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.state.T"
+      valueReference="33554479"
+      description="Temperature of medium">
+      <Real
+        quantity="ThermodynamicTemperature"
+        unit="K"
+        displayUnit="degC"
+        min="1.0"
+        max="10000.0"
+        nominal="300.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29005 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.preferredMediumStates"
+      valueReference="100664586"
+      description="= true if StateSelect.prefer shall be used for the independent property variables of the medium"
+      variability="constant">
+      <Boolean start="true"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29013 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.standardOrderComponents"
+      valueReference="100664587"
+      description="If true, and reducedX = true, the last element of X will be computed from the other ones"
+      variability="constant">
+      <Boolean start="true"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29021 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.T_degC"
+      valueReference="905979960"
+      description="Temperature of medium in [degC]">
+      <Real
+        declaredType="Modelica.Units.NonSI.Temperature_degC"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29029 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.p_bar"
+      valueReference="905979961"
+      description="Absolute pressure of medium in [bar]">
+      <Real
+        declaredType="Modelica.Units.NonSI.Pressure_bar"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29037 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.m"
+      valueReference="637544506"
+      description="Mass">
+      <Real
+        declaredType="Modelica.Units.SI.Mass"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29045 行 -->
+    <ScalarVariable
+      name="der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.m)"
+      valueReference="637544507"
+      description="der(Mass)">
+      <Real
+        unit="kg/s"
+        derivative="3027"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29054 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.U"
+      valueReference="905979964"
+      description="Internal energy">
+      <Real
+        declaredType="Modelica.Units.SI.InternalEnergy"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29062 行 -->
+    <ScalarVariable
+      name="der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.U)"
+      valueReference="637544509"
+      description="der(Internal energy)">
+      <Real
+        unit="W"
+        derivative="3029"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29071 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.mb"
+      valueReference="637544507"
+      description="Mass flow rate source/sinks within volumes">
+      <Real
+        declaredType="Modelica.Units.SI.MassFlowRate"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29079 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.Ub"
+      valueReference="637544509"
+      description="Energy source/sinks within volumes (e.g., ohmic heating, external convection)">
+      <Real
+        declaredType="Modelica.Units.SI.HeatFlowRate"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29087 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_1.m_flow"
+      valueReference="637544510"
+      description="Mass flow rate from the connection point into the component">
+      <Real
+        quantity="MassFlowRate.Linear hot water"
+        unit="kg/s"
+        min="-100000.0"
+        max="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29098 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_1.p"
+      valueReference="33554478"
+      description="Thermodynamic pressure in the connection point">
+      <Real
+        quantity="Pressure"
+        unit="Pa"
+        displayUnit="bar"
+        min="0.0"
+        max="100000000.0"
+        nominal="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29111 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_1.h_outflow"
+      valueReference="637544403"
+      description="Specific thermodynamic enthalpy close to the connection point if m_flow &lt; 0">
+      <Real
+        quantity="SpecificEnergy"
+        unit="J/kg"
+        min="-10000000000.0"
+        max="10000000000.0"
+        nominal="1000000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29123 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_2.m_flow"
+      valueReference="637544402"
+      description="Mass flow rate from the connection point into the component">
+      <Real
+        quantity="MassFlowRate.Linear hot water"
+        unit="kg/s"
+        min="-100000.0"
+        max="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29134 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_2.p"
+      valueReference="33554478"
+      description="Thermodynamic pressure in the connection point">
+      <Real
+        quantity="Pressure"
+        unit="Pa"
+        displayUnit="bar"
+        min="0.0"
+        max="100000000.0"
+        nominal="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29147 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_2.h_outflow"
+      valueReference="637544403"
+      description="Specific thermodynamic enthalpy close to the connection point if m_flow &lt; 0">
+      <Real
+        quantity="SpecificEnergy"
+        unit="J/kg"
+        min="-10000000000.0"
+        max="10000000000.0"
+        nominal="1000000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29159 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_3.m_flow"
+      valueReference="637544484"
+      description="Mass flow rate from the connection point into the component">
+      <Real
+        quantity="MassFlowRate.Linear hot water"
+        unit="kg/s"
+        min="-100000.0"
+        max="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29170 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_3.p"
+      valueReference="33554478"
+      description="Thermodynamic pressure in the connection point">
+      <Real
+        quantity="Pressure"
+        unit="Pa"
+        displayUnit="bar"
+        min="0.0"
+        max="100000000.0"
+        nominal="100000.0"/>
+    </ScalarVariable>
+
+<!-- 原 modelDescription.xml 第 29183 行 -->
+    <ScalarVariable
+      name="simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.port_3.h_outflow"
+      valueReference="637544403"
+      description="Specific thermodynamic enthalpy close to the connection point if m_flow &lt; 0">
+      <Real
+        quantity="SpecificEnergy"
+        unit="J/kg"
+        min="-10000000000.0"
+        max="10000000000.0"
+        nominal="1000000.0"/>
+    </ScalarVariable>

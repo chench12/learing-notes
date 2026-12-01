@@ -1,0 +1,14 @@
+[
+  {
+    "path": "D:\\数据中心\\模型核查\\上游介质源码\\TRANSFORM\\Media\\Fluids\\Water\\LinearWaterHot_pT\\package.mo",
+    "url": "https://raw.githubusercontent.com/ORNL-Modelica/TRANSFORM-Library/master/TRANSFORM/Media/Fluids/Water/LinearWaterHot_pT/package.mo",
+    "sha256": "176620b9480f87986c6b2e3716200e2a637a9658891e32d21f1d2e44de4bab2c",
+    "note": "公开master分支的参考源码，尚未确认与FMU导出时的库版本一致。"
+  },
+  {
+    "path": "D:\\数据中心\\模型核查\\上游介质源码\\TRANSFORM\\Media\\Interfaces\\Fluids\\PartialLinearFluid\\package.mo",
+    "url": "https://raw.githubusercontent.com/ORNL-Modelica/TRANSFORM-Library/master/TRANSFORM/Media/Interfaces/Fluids/PartialLinearFluid/package.mo",
+    "sha256": "df0a363653c614cbf9d0c2334a62a523db416abefd053fab1765e276cfc48220",
+    "note": "公开master分支的参考源码，尚未确认与FMU导出时的库版本一致。"
+  }
+]

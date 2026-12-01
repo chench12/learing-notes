@@ -1,0 +1,36 @@
+language: python
+random_seed: 123
+max_iterations: 10
+checkpoint_interval: 1
+enforce_evolve_blocks: true
+llm:
+  models:
+    - name: gpt-6.2-sol
+      weight: 1.0
+  api_base: https://sub.callai.one/v1
+  max_tokens: 4096
+prompt:
+  system_message: |
+    Improve the two numerical feedback functions in the supplied controller.
+    Each candidate runs once for 24 simulated hours on the published LC-Opt v2 input stream.
+    Five groups are concatenated, subsampled at stride 40, and replayed cyclically.
+    Maximize
+    100 * (1 - 0.5 * modeled_system_mean_power_kW / 1000 - 0.5 * risk), where risk is
+    the RMS of 15 blade groups' daily fractions outside the open 20-40 degC interval.
+    System power is the 24-hour mean in kW of the IT load and all modeled cooling pumps and towers.
+    Use real-valued scalar assignments, comparisons, arithmetic (+ - * /), conditional
+    expressions, min, max, abs and round. Finish each function with one tuple return.
+    Preserve the signatures. Cabinet valves must each lie in [0,1] and sum to 1.
+    Temperatures and fleet summaries are in degC. The three cabinet loads and first
+    four tower inputs are normalized. One scalar memory per cabinet and one per
+    tower persist across steps, starting at zero. Use causal feedback across loads.
+    Infeasible candidates receive no score and cannot enter the population.
+evaluator:
+  cascade_evaluation: false
+  use_llm_feedback: false
+  parallel_evaluations: 1
+  max_retries: 0
+  timeout: 3700
+database:
+  num_islands: 1
+  feature_dimensions: [modeled_system_mean_power_kW, bg_violation_rms_pct]

@@ -1,0 +1,224 @@
+{
+  "status": "推断重建，非原作者源文件",
+  "method": "论文图11的可见水路 + XML端口压力/跨元件焓关系/流量关系 + BG状态导数依赖；共同valueReference不能单独证明直接连接",
+  "source_xml": "D:\\数据中心\\tmp\\LC-Opt-FMU-original\\modelDescription.xml",
+  "source_fmu": "D:\\数据中心\\sustain-lc\\LC_Frontier_5Cabinet_4_17_25.fmu",
+  "source_fmu_sha256": "62fa404fa0664eb21c180f9535981d302c1c05d896ea5208082b66bcc9d0abb5",
+  "figure": "论文第18页图11，机柜位于左侧中间面板",
+  "hydraulic_edges": [
+    {
+      "a": "port_a",
+      "b": "dp_inlet.port_a",
+      "description": "入口",
+      "pressure_value_reference": "33554484",
+      "xml_a_pressure_line": 25298,
+      "xml_b_pressure_line": 25964,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "dp_inlet.port_b",
+      "b": "tee.port_2",
+      "description": "入口接第一个供水三通",
+      "pressure_value_reference": "33554478",
+      "xml_a_pressure_line": 26000,
+      "xml_b_pressure_line": 29135,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "tee.port_3",
+      "b": "resistor1.port_b",
+      "description": "BG1供水支路",
+      "pressure_value_reference": "33554478",
+      "xml_a_pressure_line": 29171,
+      "xml_b_pressure_line": 28162,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "resistor1.port_a",
+      "b": "coolingChannels_1.port_a",
+      "description": "BG1入口阻力",
+      "pressure_value_reference": "33554472",
+      "xml_a_pressure_line": 28126,
+      "xml_b_pressure_line": 25431,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "coolingChannels_1.port_b",
+      "b": "valveLinear_1.port_a",
+      "description": "BG1出口阀",
+      "pressure_value_reference": "33554472",
+      "xml_a_pressure_line": 25476,
+      "xml_b_pressure_line": 27432,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "valveLinear_1.port_b",
+      "b": "tee2.port_1",
+      "description": "BG1回水",
+      "pressure_value_reference": "33554480",
+      "xml_a_pressure_line": 27477,
+      "xml_b_pressure_line": 29555,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "tee.port_1",
+      "b": "tee1.port_1",
+      "description": "两个供水三通相连",
+      "pressure_value_reference": "33554478",
+      "xml_a_pressure_line": 29099,
+      "xml_b_pressure_line": 30461,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "tee1.port_2",
+      "b": "resistor2.port_a",
+      "description": "BG2供水支路",
+      "pressure_value_reference": "33554478",
+      "xml_a_pressure_line": 30497,
+      "xml_b_pressure_line": 28280,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "resistor2.port_b",
+      "b": "coolingChannels_2.port_a",
+      "description": "BG2入口阻力",
+      "pressure_value_reference": "33554474",
+      "xml_a_pressure_line": 28316,
+      "xml_b_pressure_line": 26315,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "coolingChannels_2.port_b",
+      "b": "valveLinear_2.port_a",
+      "description": "BG2出口阀",
+      "pressure_value_reference": "33554474",
+      "xml_a_pressure_line": 26360,
+      "xml_b_pressure_line": 27672,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "valveLinear_2.port_b",
+      "b": "tee2.port_3",
+      "description": "BG2与BG1在tee2汇合",
+      "pressure_value_reference": "33554480",
+      "xml_a_pressure_line": 27708,
+      "xml_b_pressure_line": 29627,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "tee1.port_3",
+      "b": "resistor3.port_a",
+      "description": "BG3供水支路",
+      "pressure_value_reference": "33554478",
+      "xml_a_pressure_line": 30533,
+      "xml_b_pressure_line": 28443,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "resistor3.port_b",
+      "b": "coolingChannels_3.port_a",
+      "description": "BG3入口阻力",
+      "pressure_value_reference": "33554476",
+      "xml_a_pressure_line": 28479,
+      "xml_b_pressure_line": 26891,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "coolingChannels_3.port_b",
+      "b": "valveLinear_3.port_a",
+      "description": "BG3出口阀",
+      "pressure_value_reference": "33554476",
+      "xml_a_pressure_line": 26936,
+      "xml_b_pressure_line": 27903,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "valveLinear_3.port_b",
+      "b": "resistor6.port_a",
+      "description": "BG3阀后额外阻力",
+      "pressure_value_reference": "637544475",
+      "xml_a_pressure_line": 27939,
+      "xml_b_pressure_line": 28597,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "resistor6.port_b",
+      "b": "tee3.port_3",
+      "description": "BG3回水",
+      "pressure_value_reference": "33554480",
+      "xml_a_pressure_line": 28633,
+      "xml_b_pressure_line": 30080,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "tee2.port_2",
+      "b": "tee3.port_1",
+      "description": "两个回水三通相连",
+      "pressure_value_reference": "33554480",
+      "xml_a_pressure_line": 29591,
+      "xml_b_pressure_line": 30008,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "tee3.port_2",
+      "b": "dp_outlet.port_a",
+      "description": "汇合后接出口阻力",
+      "pressure_value_reference": "33554480",
+      "xml_a_pressure_line": 30044,
+      "xml_b_pressure_line": 26118,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    },
+    {
+      "a": "dp_outlet.port_b",
+      "b": "port_b",
+      "description": "出口",
+      "pressure_value_reference": "33554486",
+      "xml_a_pressure_line": 26154,
+      "xml_b_pressure_line": 25343,
+      "status": "重建连接；共同压力仅是一致性检查，不单独证明直接相连"
+    }
+  ],
+  "temperature_derivative_dependencies": {
+    "der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_1.medium.T)": [
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_1.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_1.medium.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee2.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee2.medium.T",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]"
+    ],
+    "der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_2.medium.T)": [
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_2.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_2.medium.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee2.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee2.medium.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee1.medium.T",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]"
+    ],
+    "der(simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_3.medium.T)": [
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_3.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].coolingChannels_3.medium.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee2.medium.p",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee3.medium.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].tee1.medium.T",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]"
+    ]
+  },
+  "checks": {
+    "hydraulic_edges": 19,
+    "fluid_ports_covered_once": 38,
+    "all_pressure_references_match": true,
+    "heat_port_temperatures_match": true
+  },
+  "limitations": [
+    "不恢复作者原始模型文件、图形注解和原始connect语句顺序",
+    "端口编号是依据元数据提出的重建；不能仅凭共同压力证明直接相连",
+    "未运行FMU、未检验重建模型动态等价性"
+  ]
+}

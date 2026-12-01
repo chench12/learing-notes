@@ -1,0 +1,2949 @@
+{
+  "inspection_date": "2026-11-23",
+  "repository": "D:\\数据中心\\sustain-lc",
+  "environment": "D:\\LC-Opt-runtime\\env",
+  "python": "3.10.22",
+  "package_versions": {
+    "pyfmi": "2.22.0",
+    "gymnasium": "1.0.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.2",
+    "torch": "2.4.1+cu118",
+    "casadi": "3.8.2",
+    "matplotlib": "3.10.9",
+    "scikit-learn": "1.7.2",
+    "tensorboard": "2.21.0",
+    "jupyterlab": "4.6.6"
+  },
+  "cuda": "11.8",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "fmu": {
+    "model": {
+      "fmiVersion": "2.0",
+      "modelName": "LC_Frontier_5Cabinet_4_17_25",
+      "guid": "{eaf09adf-05ca-417f-933b-c43b9cba8ffb}",
+      "generationTool": "Dymola Version 2024x, 2023-10-06 (using Sdirk34hw with tolerance 0.0001)",
+      "generationDateAndTime": "2025-04-17T19:22:16Z",
+      "variableNamingConvention": "structured",
+      "numberOfEventIndicators": "230"
+    },
+    "default_experiment": {
+      "startTime": "0.0",
+      "stopTime": "10000.0",
+      "tolerance": "0.0001"
+    },
+    "cosimulation": {
+      "modelIdentifier": "LC_Frontier_5Cabinet_4_17_25",
+      "canHandleVariableCommunicationStepSize": "true",
+      "canInterpolateInputs": "true",
+      "maxOutputDerivativeOrder": "1",
+      "canBeInstantiatedOnlyOncePerProcess": "true",
+      "canNotUseMemoryManagementFunctions": "true",
+      "canGetAndSetFMUstate": "true",
+      "canSerializeFMUstate": "true",
+      "providesDirectionalDerivative": "true"
+    }
+  },
+  "variable_count": 23226,
+  "input_count": 42,
+  "parameter_count": 2724,
+  "base_environment_defaults": {
+    "start_time": 0,
+    "stop_time": 86400,
+    "step_size": 15.0,
+    "reward": "reward_shaping_v0",
+    "exogen_gen_v": 1,
+    "subsample_rate": 1,
+    "do_valve_softmax": true,
+    "wetbulb_offset_K": 15.0,
+    "CT_power_normalizer_W": 82027.0,
+    "nCDUs_attribute": 5,
+    "parallel_nCabinets_attribute": 3,
+    "nBranches_attribute": 3
+  },
+  "observation_vars": {
+    "cdu-cabinet-1": [
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_1.port.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_2.port.T",
+      "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_3.port.T",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3"
+    ],
+    "cdu-cabinet-2": [
+      "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_1.port.T",
+      "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_2.port.T",
+      "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_3.port.T",
+      "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1",
+      "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2",
+      "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3"
+    ],
+    "cdu-cabinet-3": [
+      "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_1.port.T",
+      "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_2.port.T",
+      "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_3.port.T",
+      "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1",
+      "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2",
+      "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3"
+    ],
+    "cdu-cabinet-4": [
+      "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_1.port.T",
+      "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_2.port.T",
+      "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_3.port.T",
+      "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1",
+      "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2",
+      "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3"
+    ],
+    "cdu-cabinet-5": [
+      "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_1.port.T",
+      "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_2.port.T",
+      "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_3.port.T",
+      "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1",
+      "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2",
+      "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3"
+    ],
+    "cooling-tower-1": [
+      "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan",
+      "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan",
+      "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].waterSPTLvg",
+      "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb"
+    ]
+  },
+  "action_vars": {
+    "cdu-cabinet-1": [
+      "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_Tsec_supply_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_dp_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]",
+      "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]"
+    ],
+    "cdu-cabinet-2": [
+      "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_Tsec_supply_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_dp_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[1]",
+      "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[2]",
+      "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[3]"
+    ],
+    "cdu-cabinet-3": [
+      "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_Tsec_supply_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_dp_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[1]",
+      "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[2]",
+      "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[3]"
+    ],
+    "cdu-cabinet-4": [
+      "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_Tsec_supply_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_dp_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[1]",
+      "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[2]",
+      "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[3]"
+    ],
+    "cdu-cabinet-5": [
+      "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_Tsec_supply_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_dp_nom_RL",
+      "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[1]",
+      "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[2]",
+      "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[3]"
+    ],
+    "cooling-tower-1": [
+      "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_CT_RL_stpt"
+    ]
+  },
+  "observation_ranges": {
+    "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan": [
+      0.0,
+      82027.0
+    ],
+    "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan": [
+      0.0,
+      82027.0
+    ],
+    "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_1.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_1.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_1.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_1.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_1.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_2.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_2.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_2.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_2.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_2.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_3.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_3.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_3.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_3.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_3.port.T": [
+      273.15,
+      373.15
+    ],
+    "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].waterSPTLvg": [
+      273.15,
+      373.15
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+      0.0,
+      340000.0
+    ],
+    "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+      270.15,
+      373.15
+    ]
+  },
+  "action_ranges": {
+    "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_CT_RL_stpt": [
+      298.15,
+      313.15
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_Tsec_supply_nom_RL": [
+      20.0,
+      40.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_Tsec_supply_nom_RL": [
+      20.0,
+      40.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_Tsec_supply_nom_RL": [
+      20.0,
+      40.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_Tsec_supply_nom_RL": [
+      20.0,
+      40.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_Tsec_supply_nom_RL": [
+      20.0,
+      40.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_dp_nom_RL": [
+      25.0,
+      38.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_dp_nom_RL": [
+      25.0,
+      38.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_dp_nom_RL": [
+      25.0,
+      38.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_dp_nom_RL": [
+      25.0,
+      38.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_dp_nom_RL": [
+      25.0,
+      38.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[1]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[2]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[3]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[1]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[2]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[3]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[1]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[2]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[3]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[1]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[2]": [
+      0.0,
+      1.0
+    ],
+    "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[3]": [
+      0.0,
+      1.0
+    ]
+  },
+  "ct_action_decoding": {
+    "0": -0.2,
+    "1": -0.15,
+    "2": -0.1,
+    "3": -0.05,
+    "4": 0,
+    "5": 0.05,
+    "6": 0.1,
+    "7": 0.15,
+    "8": 0.2
+  },
+  "dataset": {
+    "shape": [
+      5761,
+      27
+    ],
+    "columns": [
+      "time",
+      "power[1]",
+      "power[2]",
+      "power[3]",
+      "power[4]",
+      "power[5]",
+      "power[6]",
+      "power[7]",
+      "power[8]",
+      "power[9]",
+      "power[10]",
+      "power[11]",
+      "power[12]",
+      "power[13]",
+      "power[14]",
+      "power[15]",
+      "power[16]",
+      "power[17]",
+      "power[18]",
+      "power[19]",
+      "power[20]",
+      "power[21]",
+      "power[22]",
+      "power[23]",
+      "power[24]",
+      "power[25]",
+      "OA Wetbulb Temp"
+    ],
+    "null_cells": 0,
+    "first_rows": [
+      {
+        "time": 0.0,
+        "power[1]": 1013384.988,
+        "power[2]": 1015702.38,
+        "power[3]": 977570.748,
+        "power[4]": 1003009.3920000002,
+        "power[5]": 1028527.0380000002,
+        "power[6]": 994687.8480000002,
+        "power[7]": 1046249.8200000004,
+        "power[8]": 995109.1919999998,
+        "power[9]": 1063682.9279999998,
+        "power[10]": 1013938.002,
+        "power[11]": 1054518.6960000002,
+        "power[12]": 1061260.2,
+        "power[13]": 992107.1160000002,
+        "power[14]": 669357.6119999998,
+        "power[15]": 1035821.5559999996,
+        "power[16]": 959663.628,
+        "power[17]": 957978.252,
+        "power[18]": 1013384.988,
+        "power[19]": 1002166.704,
+        "power[20]": 1008065.52,
+        "power[21]": 1024919.28,
+        "power[22]": 1039034.304,
+        "power[23]": 1024603.272,
+        "power[24]": 1065684.3119999997,
+        "power[25]": 995425.2,
+        "OA Wetbulb Temp": 4.833333333333335
+      },
+      {
+        "time": 15.0,
+        "power[1]": 1020521.5019999996,
+        "power[2]": 1015702.38,
+        "power[3]": 977570.748,
+        "power[4]": 1003009.3920000002,
+        "power[5]": 1035821.5560000004,
+        "power[6]": 994687.8480000002,
+        "power[7]": 1046249.8200000004,
+        "power[8]": 995109.192,
+        "power[9]": 1063682.9279999998,
+        "power[10]": 1021232.5200000004,
+        "power[11]": 1039666.32,
+        "power[12]": 1044933.12,
+        "power[13]": 995741.208,
+        "power[14]": 664406.8199999998,
+        "power[15]": 1035821.5559999996,
+        "power[16]": 966668.472,
+        "power[17]": 957978.252,
+        "power[18]": 1013384.988,
+        "power[19]": 1002166.704,
+        "power[20]": 1023339.24,
+        "power[21]": 1017598.428,
+        "power[22]": 1031818.788,
+        "power[23]": 1024603.272,
+        "power[24]": 1065684.3119999997,
+        "power[25]": 995425.2,
+        "OA Wetbulb Temp": 4.805555555555559
+      },
+      {
+        "time": 30.0,
+        "power[1]": 1020521.5019999996,
+        "power[2]": 1015702.38,
+        "power[3]": 977570.748,
+        "power[4]": 995741.208,
+        "power[5]": 1035821.5560000004,
+        "power[6]": 994687.8480000002,
+        "power[7]": 1046249.8200000004,
+        "power[8]": 995109.192,
+        "power[9]": 1056730.752,
+        "power[10]": 1010172.2400000005,
+        "power[11]": 1061944.8839999998,
+        "power[12]": 1044933.12,
+        "power[13]": 995741.208,
+        "power[14]": 664406.8199999998,
+        "power[15]": 1035821.5559999996,
+        "power[16]": 966668.472,
+        "power[17]": 970776.5759999998,
+        "power[18]": 1020521.502,
+        "power[19]": 1005906.132,
+        "power[20]": 1009224.216,
+        "power[21]": 1017598.428,
+        "power[22]": 1031818.788,
+        "power[23]": 1024603.272,
+        "power[24]": 1065684.3119999997,
+        "power[25]": 995425.2,
+        "OA Wetbulb Temp": 4.777777777777779
+      }
+    ],
+    "last_time": "86400.0",
+    "weather_degC": {
+      "min": 2.8888888888888906,
+      "max": 13.166666666666668,
+      "mean": 7.751190958359852
+    },
+    "power_min_W": 58566.81600000006,
+    "power_max_W": 1286468.5680000002,
+    "power_per_column_W": {
+      "power[1]": {
+        "min": 226683.0720000002,
+        "max": 1070477.1000000003,
+        "mean": 649909.5225565006
+      },
+      "power[2]": {
+        "min": 211725.36,
+        "max": 1049067.558,
+        "mean": 647672.8492515188
+      },
+      "power[3]": {
+        "min": 185549.3640000001,
+        "max": 1063340.586,
+        "mean": 640029.3672782504
+      },
+      "power[4]": {
+        "min": 192685.87799999997,
+        "max": 1039350.3120000004,
+        "mean": 641028.4319732686
+      },
+      "power[5]": {
+        "min": 222864.6420000001,
+        "max": 1097495.7840000002,
+        "mean": 669175.534653706
+      },
+      "power[6]": {
+        "min": 228552.7859999998,
+        "max": 1071741.132,
+        "mean": 643394.2616278859
+      },
+      "power[7]": {
+        "min": 222864.64199999988,
+        "max": 1104763.968,
+        "mean": 661762.1785680437
+      },
+      "power[8]": {
+        "min": 180071.89199999985,
+        "max": 1076323.248,
+        "mean": 641560.0785167072
+      },
+      "power[9]": {
+        "min": 161111.4120000003,
+        "max": 1136259.4319999998,
+        "mean": 680311.7432998178
+      },
+      "power[10]": {
+        "min": 208486.2779999999,
+        "max": 1121512.3920000002,
+        "mean": 663445.9167241799
+      },
+      "power[11]": {
+        "min": 200507.07600000023,
+        "max": 1136206.7640000004,
+        "mean": 676388.0426281897
+      },
+      "power[12]": {
+        "min": 213200.06400000025,
+        "max": 1083591.432,
+        "mean": 667002.0788967194
+      },
+      "power[13]": {
+        "min": 184179.99600000007,
+        "max": 1075691.2320000003,
+        "mean": 638477.2210328069
+      },
+      "power[14]": {
+        "min": 105388.66800000018,
+        "max": 683498.9699999999,
+        "mean": 420447.2589623329
+      },
+      "power[15]": {
+        "min": 194818.932,
+        "max": 1286468.5680000002,
+        "mean": 664127.9061351763
+      },
+      "power[16]": {
+        "min": 203140.47600000017,
+        "max": 1064736.288,
+        "mean": 629935.7612904009
+      },
+      "power[17]": {
+        "min": 208986.62399999984,
+        "max": 1014227.676,
+        "mean": 622094.7979978735
+      },
+      "power[18]": {
+        "min": 224155.00799999997,
+        "max": 1042826.4,
+        "mean": 656074.7122308627
+      },
+      "power[19]": {
+        "min": 217150.1640000001,
+        "max": 1069660.746,
+        "mean": 650241.4069380315
+      },
+      "power[20]": {
+        "min": 201613.10399999996,
+        "max": 1065684.3119999997,
+        "mean": 636171.3481579587
+      },
+      "power[21]": {
+        "min": 58566.81600000006,
+        "max": 1126568.52,
+        "mean": 647328.8611543134
+      },
+      "power[22]": {
+        "min": 226683.0720000002,
+        "max": 1143079.9380000003,
+        "mean": 678263.895463548
+      },
+      "power[23]": {
+        "min": 199822.39200000005,
+        "max": 1114323.2100000002,
+        "mean": 661021.4388344038
+      },
+      "power[24]": {
+        "min": 218782.8720000001,
+        "max": 1079799.3359999997,
+        "mean": 680918.9642940463
+      },
+      "power[25]": {
+        "min": 140096.8799999999,
+        "max": 1112769.5040000002,
+        "mean": 657721.5514750911
+      }
+    }
+  },
+  "processed_inputs": {
+    "v1_rate1": {
+      "shape": [
+        5761,
+        16
+      ],
+      "first_row": [
+        45426.67,
+        19030.7,
+        45426.67,
+        45338.3,
+        17745.6,
+        45338.3,
+        44779.22,
+        18691.87,
+        44779.22,
+        44858.29,
+        18279.31,
+        44858.29,
+        46806.57,
+        19241.38,
+        46806.57,
+        292.9833333333333
+      ],
+      "blade_W_min": 12369.96,
+      "blade_W_max": 46806.57,
+      "wetbulb_K_min": 291.0388888888889,
+      "wetbulb_K_max": 301.31666666666666
+    },
+    "v2_rate1": {
+      "shape": [
+        28805,
+        16
+      ],
+      "first_row": [
+        19399.1951,
+        0.0,
+        4258.3599,
+        19430.0927,
+        0.0,
+        4265.1423,
+        18489.332000000002,
+        0.0,
+        4622.3330000000005,
+        19508.107500000002,
+        0.0,
+        4282.2675,
+        18254.562299999998,
+        0.0,
+        5148.722699999999,
+        292.9833333333333
+      ],
+      "blade_W_min": 0.0,
+      "blade_W_max": 47580.75,
+      "wetbulb_K_min": 291.0388888888889,
+      "wetbulb_K_max": 301.31666666666666
+    },
+    "v2_rate40": {
+      "shape": [
+        721,
+        16
+      ],
+      "first_row": [
+        19399.1951,
+        0.0,
+        4258.3599,
+        19430.0927,
+        0.0,
+        4265.1423,
+        18489.332000000002,
+        0.0,
+        4622.3330000000005,
+        19508.107500000002,
+        0.0,
+        4282.2675,
+        18254.562299999998,
+        0.0,
+        5148.722699999999,
+        292.9833333333333
+      ],
+      "blade_W_min": 0.0,
+      "blade_W_max": 47580.75,
+      "wetbulb_K_min": 291.0388888888889,
+      "wetbulb_K_max": 301.31666666666666
+    }
+  },
+  "selected_fmu_parameters": [
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.R_Cab_Tot",
+      "valueReference": "16777283",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "TRANSFORM.Units.HydraulicResistance",
+      "start": "11000.0",
+      "quantity": "HydraulicResistance",
+      "unit": "Pa/(kg/s)",
+      "runtime_value": [
+        11000.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.R_CTW",
+      "valueReference": "100663533",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "TRANSFORM.Units.HydraulicResistance",
+      "quantity": "HydraulicResistance",
+      "unit": "Pa/(kg/s)",
+      "runtime_value": [
+        3183.7263053391052
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.R_HTWR",
+      "valueReference": "16777284",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "TRANSFORM.Units.HydraulicResistance",
+      "start": "2000.0",
+      "quantity": "HydraulicResistance",
+      "unit": "Pa/(kg/s)",
+      "runtime_value": [
+        2000.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.R_HTWS",
+      "valueReference": "16777285",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "TRANSFORM.Units.HydraulicResistance",
+      "start": "2000.0",
+      "quantity": "HydraulicResistance",
+      "unit": "Pa/(kg/s)",
+      "runtime_value": [
+        2000.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.coolingChannels_pinit",
+      "valueReference": "16777286",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Pressure",
+      "start": "446090.796016",
+      "quantity": "Pressure",
+      "unit": "Pa",
+      "displayUnit": "bar",
+      "runtime_value": [
+        446090.796016
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.dP_CTW",
+      "valueReference": "16777287",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Pressure",
+      "start": "55158.05824",
+      "quantity": "Pressure",
+      "unit": "Pa",
+      "displayUnit": "bar",
+      "runtime_value": [
+        55158.05824
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.press_CDU_p",
+      "valueReference": "16777288",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Pressure",
+      "start": "210290.09704",
+      "quantity": "Pressure",
+      "unit": "Pa",
+      "displayUnit": "bar",
+      "runtime_value": [
+        210290.09704
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.dP_valve_CDU",
+      "valueReference": "16777289",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Pressure",
+      "start": "50000",
+      "quantity": "Pressure",
+      "unit": "Pa",
+      "displayUnit": "bar",
+      "runtime_value": [
+        50000.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.coolingChannels_T_a_start",
+      "valueReference": "16777290",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "start": "303.15",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        303.15
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.coolingChannels_T_b_start",
+      "valueReference": "16777291",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "start": "313.15",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        313.15
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.press_CDU_T",
+      "valueReference": "100663534",
+      "variability": "constant",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "start": "303.15",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        303.15
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.coolingChannels_m_start",
+      "valueReference": "16777292",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.MassFlowRate",
+      "start": "15.0",
+      "quantity": "MassFlowRate",
+      "unit": "kg/s",
+      "runtime_value": [
+        15.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.valve_m_flow_nom",
+      "valueReference": "16777293",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.MassFlowRate",
+      "start": "11.0",
+      "quantity": "MassFlowRate",
+      "unit": "kg/s",
+      "runtime_value": [
+        11.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.ccVolTotal",
+      "valueReference": "16777294",
+      "description": "Cabinet(s) piping volume",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Volume",
+      "start": "0.3",
+      "quantity": "Volume",
+      "unit": "m3",
+      "runtime_value": [
+        0.3
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].data.UA_corr_mod",
+      "valueReference": "16777295",
+      "description": "UA mod. correlation",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "1.2",
+      "runtime_value": [
+        1.2
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.CDUP_Nrel_min",
+      "valueReference": "100663536",
+      "variability": "constant",
+      "type": "Real",
+      "start": "52.0",
+      "runtime_value": [
+        52.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.CDUP_Nrel_max",
+      "valueReference": "100663537",
+      "variability": "constant",
+      "type": "Real",
+      "start": "75.0",
+      "runtime_value": [
+        75.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.CDUP_Nrel_start",
+      "valueReference": "100663538",
+      "variability": "constant",
+      "type": "Real",
+      "start": "64.0",
+      "runtime_value": [
+        64.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.CDU_CV_min",
+      "valueReference": "100663539",
+      "variability": "constant",
+      "type": "Real",
+      "start": "0.05",
+      "runtime_value": [
+        0.05
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.CDU_CV_max",
+      "valueReference": "100663540",
+      "variability": "constant",
+      "type": "Real",
+      "start": "1.0",
+      "runtime_value": [
+        1.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.CDU_CV_start",
+      "valueReference": "100663541",
+      "variability": "constant",
+      "type": "Real",
+      "start": "0.5",
+      "runtime_value": [
+        0.5
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.gain_CDUP",
+      "valueReference": "16777310",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "0.1",
+      "runtime_value": [
+        0.1
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.Ti_CDUP",
+      "valueReference": "16777311",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "100.0",
+      "runtime_value": [
+        100.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.Td_CDUP",
+      "valueReference": "16777312",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "30.0",
+      "runtime_value": [
+        30.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.gain_CV",
+      "valueReference": "16777313",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "-0.9",
+      "runtime_value": [
+        -0.9
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.Ti_CV",
+      "valueReference": "16777314",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "35.0",
+      "runtime_value": [
+        35.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.Td_CV",
+      "valueReference": "16777315",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "9.0",
+      "runtime_value": [
+        9.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.db_CV",
+      "valueReference": "16777316",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "0.3",
+      "runtime_value": [
+        0.3
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.dbr_CV",
+      "valueReference": "16777317",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "0.1",
+      "runtime_value": [
+        0.1
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].controls.gain.k",
+      "valueReference": "16777364",
+      "description": "Gain value multiplied with input signal",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "unit": "1",
+      "start": "0.00014503773800721815",
+      "runtime_value": [
+        0.00014503773800721815
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cdu[1].CDUP.nParallel",
+      "valueReference": "16777534",
+      "description": "# of parallel components",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "start": "2",
+      "runtime_value": [
+        2.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cabinet[1].data.m_flow_nominal",
+      "valueReference": "16777557",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.MassFlowRate",
+      "start": "17",
+      "quantity": "MassFlowRate",
+      "unit": "kg/s",
+      "runtime_value": [
+        17.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cabinet[1].data.p_a_nominal",
+      "valueReference": "16777558",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Pressure",
+      "start": "446090.796016",
+      "quantity": "Pressure",
+      "unit": "Pa",
+      "displayUnit": "bar",
+      "runtime_value": [
+        446090.796016
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cabinet[1].data.T_a_nominal",
+      "valueReference": "100664455",
+      "variability": "constant",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "start": "303.15",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        303.15
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cabinet[1].data.ccVolCabinet",
+      "valueReference": "16777559",
+      "description": "Fluid Volume per cabinet",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Volume",
+      "start": "0.082900479",
+      "quantity": "Volume",
+      "unit": "m3",
+      "runtime_value": [
+        0.082900479
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].cabinet[1].data.R_Cab",
+      "valueReference": "16777560",
+      "description": "Hydraulic resistance per cabinet",
+      "causality": "parameter",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "TRANSFORM.Units.HydraulicResistance",
+      "start": "33000",
+      "quantity": "HydraulicResistance",
+      "unit": "Pa/(kg/s)",
+      "runtime_value": [
+        33000.0
+      ]
+    },
+    {
+      "name": "simulator[1].datacenter[1].computeBlock[1].nFlow_inlet_cabinet.nParallel",
+      "valueReference": "100664679",
+      "description": "port_a.m_flow is divided by nParallel",
+      "variability": "constant",
+      "type": "Real",
+      "start": "3",
+      "runtime_value": [
+        3.0
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.m_flow_nominal",
+      "valueReference": "100672086",
+      "description": "Nominal mass flow rate",
+      "variability": "constant",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.MassFlowRate",
+      "start": "55",
+      "quantity": "MassFlowRate",
+      "unit": "kg/s",
+      "runtime_value": [
+        55.0
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.TAirInWB_nominal",
+      "valueReference": "16779956",
+      "description": "Nominal outdoor (air inlet) wetbulb temperature",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "start": "298.7",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        298.7
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.TWatIn_nominal",
+      "valueReference": "100672178",
+      "description": "Nominal water inlet temperature",
+      "causality": "calculatedParameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        308.15
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.TWatOut_nominal",
+      "valueReference": "100672179",
+      "description": "Nominal water outlet temperature",
+      "causality": "calculatedParameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        302.59
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan_nominal",
+      "valueReference": "100672181",
+      "description": "Fan power",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Power",
+      "quantity": "Power",
+      "unit": "W",
+      "runtime_value": [
+        82027.0
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.TApp_nominal",
+      "valueReference": "16779969",
+      "description": "Design approach temperature",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.TemperatureDifference",
+      "displayUnit": "K",
+      "start": "3.89",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "relativeQuantity": "true",
+      "runtime_value": [
+        3.89
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.TRan_nominal",
+      "valueReference": "16779970",
+      "description": "Design range temperature (water in - water out)",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.TemperatureDifference",
+      "displayUnit": "K",
+      "start": "5.56",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "relativeQuantity": "true",
+      "runtime_value": [
+        5.56
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.m_flow_nominal",
+      "valueReference": "100672238",
+      "description": "Nominal mass flow rate",
+      "variability": "constant",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.MassFlowRate",
+      "start": "55",
+      "quantity": "MassFlowRate",
+      "unit": "kg/s",
+      "runtime_value": [
+        55.0
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.TAirInWB_nominal",
+      "valueReference": "16779995",
+      "description": "Nominal outdoor (air inlet) wetbulb temperature",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "start": "298.7",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        298.7
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.TWatIn_nominal",
+      "valueReference": "100672330",
+      "description": "Nominal water inlet temperature",
+      "causality": "calculatedParameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        308.15
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.TWatOut_nominal",
+      "valueReference": "100672331",
+      "description": "Nominal water outlet temperature",
+      "causality": "calculatedParameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Temperature",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "displayUnit": "degC",
+      "min": "0.0",
+      "nominal": "300.0",
+      "runtime_value": [
+        302.59
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan_nominal",
+      "valueReference": "100672333",
+      "description": "Fan power",
+      "variability": "tunable",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.Power",
+      "quantity": "Power",
+      "unit": "W",
+      "runtime_value": [
+        82027.0
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.TApp_nominal",
+      "valueReference": "16780008",
+      "description": "Design approach temperature",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.TemperatureDifference",
+      "displayUnit": "K",
+      "start": "3.89",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "relativeQuantity": "true",
+      "runtime_value": [
+        3.89
+      ]
+    },
+    {
+      "name": "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.TRan_nominal",
+      "valueReference": "16780009",
+      "description": "Design range temperature (water in - water out)",
+      "causality": "parameter",
+      "variability": "fixed",
+      "type": "Real",
+      "declaredType": "Modelica.Units.SI.TemperatureDifference",
+      "displayUnit": "K",
+      "start": "5.56",
+      "quantity": "ThermodynamicTemperature",
+      "unit": "K",
+      "relativeQuantity": "true",
+      "runtime_value": [
+        5.56
+      ]
+    }
+  ],
+  "fixed_action_60s": [
+    {
+      "time": 0.0,
+      "observations_scaled": {
+        "cdu-cabinet-1": [
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.9994117647058823,
+          -0.9994117647058823,
+          -0.9994117647058823
+        ],
+        "cdu-cabinet-2": [
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.9994117647058823,
+          -0.9994117647058823,
+          -0.9994117647058823
+        ],
+        "cdu-cabinet-3": [
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.9994117647058823,
+          -0.9994117647058823,
+          -0.9994117647058823
+        ],
+        "cdu-cabinet-4": [
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.9994117647058823,
+          -0.9994117647058823,
+          -0.9994117647058823
+        ],
+        "cdu-cabinet-5": [
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.9994117647058823,
+          -0.9994117647058823,
+          -0.9994117647058823
+        ],
+        "cooling-tower-1": [
+          -1.0,
+          -1.0,
+          -0.6,
+          -0.4563106796116505
+        ]
+      },
+      "raw_observations": {
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_1.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_2.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_3.port.T": [
+          303.15
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_1.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_2.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_3.port.T": [
+          303.15
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_1.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_2.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_3.port.T": [
+          303.15
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_1.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_2.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_3.port.T": [
+          303.15
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_1.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_2.port.T": [
+          303.15
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_3.port.T": [
+          303.15
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].waterSPTLvg": [
+          293.15
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          298.15
+        ]
+      },
+      "all_inputs": {
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_Tsec_supply_nom_RL": [
+          28.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_Tsec_supply_nom_RL": [
+          28.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_Tsec_supply_nom_RL": [
+          28.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_Tsec_supply_nom_RL": [
+          28.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_Tsec_supply_nom_RL": [
+          28.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_dp_nom_RL": [
+          27.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_dp_nom_RL": [
+          27.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_dp_nom_RL": [
+          27.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_dp_nom_RL": [
+          27.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_dp_nom_RL": [
+          27.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          100.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]": [
+          0.34
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[3]": [
+          0.34
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[3]": [
+          0.34
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[3]": [
+          0.34
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[3]": [
+          0.34
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          298.15
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_CT_RL_stpt": [
+          293.15
+        ]
+      }
+    },
+    {
+      "time": 15.0,
+      "observations_scaled": {
+        "cdu-cabinet-1": [
+          0.6661284662990932,
+          1.6692283440878053,
+          1.6226148078329938,
+          -0.732784294117647,
+          -0.8880547058823529,
+          -0.732784294117647
+        ],
+        "cdu-cabinet-2": [
+          0.6661284662939102,
+          1.6692283440873301,
+          1.6226148078171843,
+          -0.7333041176470588,
+          -0.8956141176470589,
+          -0.7333041176470588
+        ],
+        "cdu-cabinet-3": [
+          0.6661284662934066,
+          1.669228344080651,
+          1.6226148078105198,
+          -0.7365928235294117,
+          -0.8900478235294118,
+          -0.7365928235294117
+        ],
+        "cdu-cabinet-4": [
+          0.6661284662974447,
+          1.669228344082768,
+          1.6226148078181746,
+          -0.736127705882353,
+          -0.8924746470588235,
+          -0.736127705882353
+        ],
+        "cdu-cabinet-5": [
+          0.6661284662944127,
+          1.6692283440842357,
+          1.622614807814398,
+          -0.7246672352941177,
+          -0.8868154117647059,
+          -0.7246672352941177
+        ],
+        "cooling-tower-1": [
+          -1.0,
+          -1.0,
+          -0.3887999999999999,
+          -0.5566343042071201
+        ]
+      },
+      "raw_observations": {
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_1.port.T": [
+          356.45642331495463
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_2.port.T": [
+          406.61141720439025
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_3.port.T": [
+          404.28074039164966
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          19030.7
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_1.port.T": [
+          356.4564233146955
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_2.port.T": [
+          406.6114172043665
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_3.port.T": [
+          404.2807403908592
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          17745.6
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_1.port.T": [
+          356.4564233146703
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_2.port.T": [
+          406.61141720403253
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_3.port.T": [
+          404.280740390526
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_1.port.T": [
+          356.4564233148722
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_2.port.T": [
+          406.6114172041384
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_3.port.T": [
+          404.2807403909087
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_1.port.T": [
+          356.4564233147206
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_2.port.T": [
+          406.61141720421176
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_3.port.T": [
+          404.28074039071987
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19241.38
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].waterSPTLvg": [
+          303.71
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.9833333333333
+        ]
+      },
+      "all_inputs": {
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          19030.7
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          17745.6
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19241.38
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.9833333333333
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_CT_RL_stpt": [
+          303.71
+        ]
+      },
+      "reward": {
+        "cdu-cabinet-1": -0.3193238727399641,
+        "cdu-cabinet-2": -0.3193238727328082,
+        "cdu-cabinet-3": -0.31932387272819246,
+        "cdu-cabinet-4": -0.3193238727327958,
+        "cdu-cabinet-5": -0.31932387273101553,
+        "cooling-tower-1": 2.0
+      },
+      "cabinet_1_applied_actions": [
+        30.0,
+        31.5,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "ct_setpoint_K": 303.7055555555555
+    },
+    {
+      "time": 30.0,
+      "observations_scaled": {
+        "cdu-cabinet-1": [
+          0.636784140625589,
+          1.6287595259001035,
+          1.654676843761814,
+          -0.732784294117647,
+          -0.8880547058823529,
+          -0.732784294117647
+        ],
+        "cdu-cabinet-2": [
+          0.6366138876538106,
+          1.62664120478967,
+          1.654499091451886,
+          -0.7333041176470588,
+          -0.8928671176470588,
+          -0.7333041176470588
+        ],
+        "cdu-cabinet-3": [
+          0.6357322899533961,
+          1.6281810343300402,
+          1.6536134713674313,
+          -0.7365928235294117,
+          -0.8900478235294118,
+          -0.7365928235294117
+        ],
+        "cdu-cabinet-4": [
+          0.6358509665831673,
+          1.6275044053162038,
+          1.653731383153064,
+          -0.736127705882353,
+          -0.8924746470588235,
+          -0.736127705882353
+        ],
+        "cdu-cabinet-5": [
+          0.6390152274336902,
+          1.6291504626796325,
+          1.6569300579500976,
+          -0.7246672352941177,
+          -0.8839858235294118,
+          -0.7246672352941177
+        ],
+        "cooling-tower-1": [
+          -1.0,
+          -1.0,
+          -0.4921999999999991,
+          -0.557173678532902
+        ]
+      },
+      "raw_observations": {
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_1.port.T": [
+          354.9892070312794
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_2.port.T": [
+          404.58797629500515
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_3.port.T": [
+          405.8838421880907
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          19030.7
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_1.port.T": [
+          354.9806943826905
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_2.port.T": [
+          404.4820602394835
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_3.port.T": [
+          405.8749545725943
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          18212.59
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_1.port.T": [
+          354.9366144976698
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_2.port.T": [
+          404.559051716502
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_3.port.T": [
+          405.83067356837154
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_1.port.T": [
+          354.94254832915834
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_2.port.T": [
+          404.52522026581016
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_3.port.T": [
+          405.8365691576532
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_1.port.T": [
+          355.1007613716845
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_2.port.T": [
+          404.6075231339816
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_3.port.T": [
+          405.99650289750485
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19722.41
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].waterSPTLvg": [
+          298.54
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.9555555555555
+        ]
+      },
+      "all_inputs": {
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          19030.7
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          18212.59
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19722.41
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.9555555555555
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_CT_RL_stpt": [
+          298.54
+        ]
+      },
+      "reward": {
+        "cdu-cabinet-1": -0.3067401700958355,
+        "cdu-cabinet-2": -0.3059180612984555,
+        "cdu-cabinet-3": -0.30584226521695584,
+        "cdu-cabinet-4": -0.30569558501747834,
+        "cdu-cabinet-5": -0.30836524935447346,
+        "cooling-tower-1": 2.0
+      },
+      "cabinet_1_applied_actions": [
+        30.0,
+        31.5,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "ct_setpoint_K": 298.53888888888883
+    },
+    {
+      "time": 45.0,
+      "observations_scaled": {
+        "cdu-cabinet-1": [
+          0.4830342393340674,
+          1.1321368633899636,
+          1.1944574727948805,
+          -0.732784294117647,
+          -0.8805468823529412,
+          -0.732784294117647
+        ],
+        "cdu-cabinet-2": [
+          0.4827777331211678,
+          1.1299916982311662,
+          1.194192963308684,
+          -0.7333041176470588,
+          -0.8928671176470588,
+          -0.7333041176470588
+        ],
+        "cdu-cabinet-3": [
+          0.4815250500760566,
+          1.1313201537254316,
+          1.1929689197515576,
+          -0.7365928235294117,
+          -0.8900478235294118,
+          -0.7365928235294117
+        ],
+        "cdu-cabinet-4": [
+          0.4816882256267161,
+          1.1303979734505605,
+          1.1931260536491628,
+          -0.736127705882353,
+          -0.8924746470588235,
+          -0.736127705882353
+        ],
+        "cdu-cabinet-5": [
+          0.486234831033878,
+          1.1335042239945539,
+          1.1976088363405553,
+          -0.7246672352941177,
+          -0.8839858235294118,
+          -0.7246672352941177
+        ],
+        "cooling-tower-1": [
+          -1.0,
+          -1.0,
+          -0.4927999999999997,
+          -0.557713052858684
+        ]
+      },
+      "raw_observations": {
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_1.port.T": [
+          347.30171196670335
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_2.port.T": [
+          379.75684316949815
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_3.port.T": [
+          382.872873639744
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          20307.03
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_1.port.T": [
+          347.28888665605837
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_2.port.T": [
+          379.6495849115583
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_3.port.T": [
+          382.8596481654342
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          18212.59
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_1.port.T": [
+          347.2262525038028
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_2.port.T": [
+          379.71600768627155
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_3.port.T": [
+          382.79844598757785
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_1.port.T": [
+          347.2344112813358
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_2.port.T": [
+          379.669898672528
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_3.port.T": [
+          382.8063026824581
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_1.port.T": [
+          347.4617415516939
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_2.port.T": [
+          379.8252111997277
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_3.port.T": [
+          383.03044181702774
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19722.41
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].waterSPTLvg": [
+          298.51
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.92777777777775
+        ]
+      },
+      "all_inputs": {
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          20307.03
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          18212.59
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19722.41
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.92777777777775
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_CT_RL_stpt": [
+          298.51
+        ]
+      },
+      "reward": {
+        "cdu-cabinet-1": 0.06345714149369612,
+        "cdu-cabinet-2": 0.06434586844632732,
+        "cdu-cabinet-3": 0.06472862548231806,
+        "cdu-cabinet-4": 0.06492924909118687,
+        "cdu-cabinet-5": 0.060884036210337555,
+        "cooling-tower-1": 2.0
+      },
+      "cabinet_1_applied_actions": [
+        30.0,
+        31.5,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "ct_setpoint_K": 298.51111111111106
+    },
+    {
+      "time": 60.0,
+      "observations_scaled": {
+        "cdu-cabinet-1": [
+          0.34309758854976513,
+          0.7192346765669071,
+          0.791572132730854,
+          -0.732784294117647,
+          -0.8805468823529412,
+          -0.732784294117647
+        ],
+        "cdu-cabinet-2": [
+          0.34275839380284423,
+          0.715037739085127,
+          0.7912576692786308,
+          -0.7333041176470588,
+          -0.8928671176470588,
+          -0.7333041176470588
+        ],
+        "cdu-cabinet-3": [
+          0.3413331300393987,
+          0.7162739311493693,
+          0.7898830582832408,
+          -0.7365928235294117,
+          -0.8900478235294118,
+          -0.7365928235294117
+        ],
+        "cdu-cabinet-4": [
+          0.34150659049785315,
+          0.7152581178870594,
+          0.7900537922015518,
+          -0.736127705882353,
+          -0.8924746470588235,
+          -0.736127705882353
+        ],
+        "cdu-cabinet-5": [
+          0.34675673653313765,
+          0.7189915984783375,
+          0.7951132605464908,
+          -0.7246672352941177,
+          -0.8839858235294118,
+          -0.7246672352941177
+        ],
+        "cooling-tower-1": [
+          -1.0,
+          -1.0,
+          -0.4933999999999992,
+          -0.558252427184466
+        ]
+      },
+      "raw_observations": {
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_1.port.T": [
+          340.30487942748823
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_2.port.T": [
+          359.11173382834534
+        ],
+        "simulator[1].datacenter[1].computeBlock[1].cabinet[1].boundary_3.port.T": [
+          362.7286066365427
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          20307.03
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_1.port.T": [
+          340.2879196901422
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_2.port.T": [
+          358.9018869542563
+        ],
+        "simulator[1].datacenter[1].computeBlock[2].cabinet[1].boundary_3.port.T": [
+          362.7128834639315
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          18212.59
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_1.port.T": [
+          340.2166565019699
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_2.port.T": [
+          358.96369655746844
+        ],
+        "simulator[1].datacenter[1].computeBlock[3].cabinet[1].boundary_3.port.T": [
+          362.644152914162
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_1.port.T": [
+          340.22532952489263
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_2.port.T": [
+          358.91290589435295
+        ],
+        "simulator[1].datacenter[1].computeBlock[4].cabinet[1].boundary_3.port.T": [
+          362.6526896100776
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_1.port.T": [
+          340.48783682665686
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_2.port.T": [
+          359.09957992391685
+        ],
+        "simulator[1].datacenter[1].computeBlock[5].cabinet[1].boundary_3.port.T": [
+          362.9056630273245
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19722.41
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[2].CT.PFan": [
+          0.0
+        ],
+        "simulator[1].centralEnergyPlant[1].coolingTowerLoop[1].coolingTower[1].cell[1].waterSPTLvg": [
+          298.48
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.9
+        ]
+      },
+      "all_inputs": {
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_Tsec_supply_nom_RL": [
+          30.0
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cdu_1_sources_dp_nom_RL": [
+          31.5
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade1": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade1": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade1": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade1": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade1": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade2": [
+          20307.03
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade2": [
+          18212.59
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade2": [
+          18691.87
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade2": [
+          18279.31
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade2": [
+          19722.41
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_ComputePowerBlade3": [
+          45426.67
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_ComputePowerBlade3": [
+          45338.3
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_ComputePowerBlade3": [
+          44779.22
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_ComputePowerBlade3": [
+          44858.29
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_ComputePowerBlade3": [
+          46806.57
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_1_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_2_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_3_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_4_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[1]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[2]": [
+          0.33
+        ],
+        "simulator_1_datacenter_1_computeBlock_5_cabinet_1_sources_Valve_Stpts[3]": [
+          0.33
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_Towb": [
+          292.9
+        ],
+        "simulator_1_centralEnergyPlant_1_coolingTowerLoop_1_sources_CT_RL_stpt": [
+          298.48
+        ]
+      },
+      "reward": {
+        "cdu-cabinet-1": 0.3820318673841579,
+        "cdu-cabinet-2": 0.38364873261113264,
+        "cdu-cabinet-3": 0.3841699601759971,
+        "cdu-cabinet-4": 0.3843938331378452,
+        "cdu-cabinet-5": 0.37971280148067804,
+        "cooling-tower-1": 2.0
+      },
+      "cabinet_1_applied_actions": [
+        30.0,
+        31.5,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "ct_setpoint_K": 298.4833333333333
+    }
+  ],
+  "inspection_notes": [
+    "This snapshot was collected by a fresh base SmallFrontierModel with v1 inputs, v0 rewards, zero cabinet actions, and CT action index 4.",
+    "It is a short test snapshot rather than a continuously running simulator state.",
+    "Pressure input units are not declared at the top-level interface. The internal feedback conversion factor matches Pa-to-psi.",
+    "The first few fixed-action observations include BG temperatures above 100 degC and normalized observations above 1.",
+    "This inspection did not modify simulator or PPO implementation files."
+  ]
+}
